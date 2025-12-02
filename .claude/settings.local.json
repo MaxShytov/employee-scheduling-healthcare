@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python manage.py makemigrations:*)",
+      "Bash(pip install:*)",
+      "Bash(if [ -f .env ])",
+      "Bash(then echo \"Found .env\")",
+      "Bash(else echo \"No .env file\")",
+      "Bash(fi)",
+      "Bash(docker-compose ps:*)",
+      "Bash(python manage.py check:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -48,6 +48,11 @@ INSTALLED_APPS = [
     'apps.dashboard',
     'apps.employees',
     'apps.schedules',
+
+    # Chat & AI apps
+    'apps.conversations',
+    'apps.channels',
+    'apps.integrations',
 ]
 
 MIDDLEWARE = [
@@ -187,3 +192,19 @@ CACHE_TIMEOUTS = {
     "stats": 300,  # сек, агрегаты/виджеты
 }
 CACHE_NS = "esh"  # короткий префикс ключей проекта
+
+# =============================================================================
+# WHATSAPP CONFIGURATION
+# =============================================================================
+WHATSAPP_PHONE_NUMBER_ID = env('WHATSAPP_PHONE_NUMBER_ID', default='')
+WHATSAPP_ACCESS_TOKEN = env('WHATSAPP_ACCESS_TOKEN', default='')
+WHATSAPP_VERIFY_TOKEN = env('WHATSAPP_VERIFY_TOKEN', default='medshift-verify-token')
+WHATSAPP_APP_SECRET = env('WHATSAPP_APP_SECRET', default='')
+WHATSAPP_API_VERSION = env('WHATSAPP_API_VERSION', default='v18.0')
+
+# =============================================================================
+# CLAUDE AI CONFIGURATION
+# =============================================================================
+ANTHROPIC_API_KEY = env('ANTHROPIC_API_KEY', default='')
+CLAUDE_MODEL = env('CLAUDE_MODEL', default='claude-3-haiku-20240307')
+CLAUDE_MAX_TOKENS = env.int('CLAUDE_MAX_TOKENS', default=1024)

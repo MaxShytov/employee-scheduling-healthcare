@@ -130,6 +130,54 @@ Shift scheduling and workforce management.
 ### Dashboard App (`apps/dashboard/`)
 Analytics and reporting dashboard. Currently placeholder for future development.
 
+### Conversations App (`apps/conversations/`)
+AI-powered conversation management for external channels (WhatsApp, Email, Voice).
+
+**Models:**
+- `Conversation` - Conversation session with external party
+  - Channels: WhatsApp, Email, Voice (TextChoices)
+  - Status: active, closed, archived (TextChoices)
+  - Multi-language support (fr, en, de, it, es)
+  - Context storage (JSONField) for AI conversation state
+  - Optional link to Employee (SET_NULL)
+  - Indexes: (channel, channel_identifier), status, -updated_at
+
+- `Message` - Individual message within conversation
+  - Roles: user, assistant, system (TextChoices)
+  - Content (TextField) - message text
+  - Metadata (JSONField) - channel-specific data (message_id, timestamps, etc.)
+  - CASCADE deletion with conversation
+  - Index: (conversation, created_at)
+
+**Admin:**
+- ConversationAdmin with MessageInline
+- MessageAdmin with short_content display
+
+**Status:** Phase 1 complete - models and admin configured
+
+### Channels App (`apps/channels/`)
+External communication channel integrations.
+
+**WhatsApp Integration (`apps/channels/whatsapp/`):**
+- Meta WhatsApp Business API integration (planned for Phase 3)
+- Webhook handling for incoming messages
+- Celery async processing
+- Signature verification
+- Message sending via Graph API
+
+**Status:** App structure created, awaiting Phase 3 implementation
+
+### Integrations App (`apps/integrations/`)
+Third-party service integrations.
+
+**AI Providers (`apps/integrations/ai_providers/`):**
+- Claude AI (Anthropic) - Primary AI provider (planned for Phase 2)
+- Multi-language system prompts (fr, en, de, it, es)
+- Conversation context management
+- BaseAIProvider interface for future providers
+
+**Status:** App structure created, awaiting Phase 2 implementation
+
 ## Model Relationships
 
 ```
@@ -139,12 +187,15 @@ User (1) ──────────── (0..1) Employee
                            ├── (N:1) Position
                            ├── (N:1) Location ────── (0..1) User (manager)
                            │                    └── (0..1) Address
-                           └── (1:N) EmployeeDocument
+                           ├── (1:N) EmployeeDocument
+                           └── (1:N) Conversation (via Employee, optional)
 
 Employee (1) ────────── (N) Shift
                     └── (N) Unavailability
 
 Shift ── ShiftSwapRequest ── Employee (target)
+
+Conversation (1) ────── (N) Message (CASCADE)
 ```
 
 **Foreign Key Patterns:**
