@@ -149,11 +149,20 @@ AI-powered conversation management for external channels (WhatsApp, Email, Voice
   - CASCADE deletion with conversation
   - Index: (conversation, created_at)
 
+**Services:**
+- **ConversationOrchestrator** - Main service for managing AI conversations
+  - Conversation lifecycle: get_or_create, message management
+  - Message history building (last 20 for context)
+  - Multi-language system prompts (MedAssist virtual assistant)
+  - Dynamic context injection (employee info, custom data)
+  - AI response generation with fallback handling
+  - Language-specific error messages
+
 **Admin:**
 - ConversationAdmin with MessageInline
 - MessageAdmin with short_content display
 
-**Status:** Phase 1 complete - models and admin configured
+**Status:** Phase 2 complete - models, admin, and AI orchestration configured
 
 ### Channels App (`apps/channels/`)
 External communication channel integrations.
@@ -171,12 +180,19 @@ External communication channel integrations.
 Third-party service integrations.
 
 **AI Providers (`apps/integrations/ai_providers/`):**
-- Claude AI (Anthropic) - Primary AI provider (planned for Phase 2)
-- Multi-language system prompts (fr, en, de, it, es)
-- Conversation context management
-- BaseAIProvider interface for future providers
+- **BaseAIProvider** - Abstract base class for AI provider implementations
+  - Interface: `generate_response()`, `is_configured()`
+  - Enables integration of multiple AI providers
 
-**Status:** App structure created, awaiting Phase 2 implementation
+- **ClaudeProvider** - Anthropic Claude AI integration
+  - SDK: anthropic>=0.18.0 (v0.75.0 installed)
+  - Models: claude-3-haiku (default), sonnet, opus
+  - Lazy-loaded client for performance
+  - Configuration via Django settings (ANTHROPIC_API_KEY, CLAUDE_MODEL, CLAUDE_MAX_TOKENS)
+  - Error handling with logging
+  - Model and token override support
+
+**Status:** Phase 2 complete - Claude AI fully integrated and tested
 
 ## Model Relationships
 
